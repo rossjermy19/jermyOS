@@ -62,10 +62,10 @@ export default function Onboarding({ onComplete }) {
             </button>
             <button
               type="button"
-              className={user === 'dean' ? 'active' : ''}
-              onClick={() => setUser('dean')}
+              className={user === 'nadine' ? 'active' : ''}
+              onClick={() => setUser('nadine')}
             >
-              Dean
+              Nadine
             </button>
           </div>
         </div>

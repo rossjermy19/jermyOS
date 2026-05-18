@@ -76,7 +76,7 @@ export default function App() {
   }
 
   const phaseInfo = PHASES[phase];
-  const userLabel = session.user === 'ross' ? 'Ross' : 'Dean';
+  const userLabel = session.user === 'ross' ? 'Ross' : 'Nadine';
 
   return (
     <div className="app">

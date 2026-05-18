@@ -80,8 +80,8 @@ app.post('/api/entries', async (req, res) => {
     if (!code || !user || !date) {
       return res.status(400).json({ error: 'familyCode, user, and date required' });
     }
-    if (!['ross', 'dean'].includes(user)) {
-      return res.status(400).json({ error: 'user must be ross or dean' });
+    if (!['ross', 'nadine'].includes(user)) {
+      return res.status(400).json({ error: 'user must be ross or nadine' });
     }
 
     const data = { food, movement, connection, sleep, together: !!together, notes: notes || '' };
@@ -95,7 +95,7 @@ app.post('/api/entries', async (req, res) => {
 
     let mirrored = null;
     if (together) {
-      const partner = user === 'ross' ? 'dean' : 'ross';
+      const partner = user === 'ross' ? 'nadine' : 'ross';
       mirrored = await Entry.findOneAndUpdate(
         { familyCode: code, user: partner, date },
         { familyCode: code, user: partner, date, ...data },

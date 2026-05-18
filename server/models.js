@@ -6,7 +6,7 @@ const { Schema, model } = mongoose;
 const EntrySchema = new Schema(
   {
     familyCode: { type: String, required: true, index: true, lowercase: true, trim: true },
-    user: { type: String, required: true, enum: ['ross', 'dean'] },
+    user: { type: String, required: true, enum: ['ross', 'nadine'] },
     date: { type: String, required: true }, // YYYY-MM-DD
     food: { type: String, enum: ['red', 'amber', 'green', null], default: null },
     movement: { type: String, enum: ['red', 'amber', 'green', null], default: null },

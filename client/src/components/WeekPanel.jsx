@@ -28,7 +28,7 @@ export default function WeekPanel({ familyCode, user, refreshKey }) {
   const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const todayK = dateKey(new Date());
 
-  // Index entries by date -> { ross, dean }
+  // Index entries by date -> { ross, nadine }
   const byDate = {};
   entries.forEach((e) => {
     if (!byDate[e.date]) byDate[e.date] = {};
@@ -37,27 +37,27 @@ export default function WeekPanel({ familyCode, user, refreshKey }) {
 
   let weekTotalCouple = 0;
   let weekTotalRoss = 0;
-  let weekTotalDean = 0;
+  let weekTotalNadine = 0;
   let greenDays = 0;
 
   const cells = dates.map((d) => {
     const key = dateKey(d);
     const dayEntries = byDate[key] || {};
     const rossScore = dayEntries.ross?.score ?? null;
-    const deanScore = dayEntries.dean?.score ?? null;
+    const nadineScore = dayEntries.nadine?.score ?? null;
     if (rossScore !== null) weekTotalRoss += rossScore;
-    if (deanScore !== null) weekTotalDean += deanScore;
+    if (nadineScore !== null) weekTotalNadine += nadineScore;
 
     // Couple score for the day = average (since both should be similar most days)
     let dayCouple = null;
-    if (rossScore !== null && deanScore !== null) dayCouple = Math.round((rossScore + deanScore) / 2);
+    if (rossScore !== null && nadineScore !== null) dayCouple = Math.round((rossScore + nadineScore) / 2);
     else if (rossScore !== null) dayCouple = rossScore;
-    else if (deanScore !== null) dayCouple = deanScore;
+    else if (nadineScore !== null) dayCouple = nadineScore;
 
     if (dayCouple !== null) weekTotalCouple += dayCouple;
     if (dayCouple !== null && dayCouple >= 11) greenDays++;
 
-    return { date: d, key, rossScore, deanScore, dayCouple };
+    return { date: d, key, rossScore, nadineScore, dayCouple };
   });
 
   // Food streak for the current user
@@ -99,9 +99,9 @@ export default function WeekPanel({ familyCode, user, refreshKey }) {
 
           // Sub-label: show which of you logged
           let sub = '';
-          if (c.rossScore !== null && c.deanScore !== null) sub = 'both';
+          if (c.rossScore !== null && c.nadineScore !== null) sub = 'both';
           else if (c.rossScore !== null) sub = 'R';
-          else if (c.deanScore !== null) sub = 'D';
+          else if (c.nadineScore !== null) sub = 'D';
 
           return (
             <div className={`day-cell ${isToday ? 'today' : ''}`} key={c.key}>
@@ -142,7 +142,7 @@ export default function WeekPanel({ familyCode, user, refreshKey }) {
         <div className="metric full">
           <div className="metric-label">Individual totals</div>
           <div className="split-row"><span>Ross</span><span>{weekTotalRoss}</span></div>
-          <div className="split-row"><span>Dean</span><span>{weekTotalDean}</span></div>
+          <div className="split-row"><span>Nadine</span><span>{weekTotalNadine}</span></div>
         </div>
       </div>
     </div>

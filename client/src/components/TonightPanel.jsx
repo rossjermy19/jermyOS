@@ -8,7 +8,7 @@ export default function TonightPanel({ familyCode, user, onSaved }) {
   const [savedScore, setSavedScore] = useState(null);
   const [saving, setSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState(null);
-  const partner = user === 'ross' ? 'Dean' : 'Ross';
+  const partner = user === 'ross' ? 'Nadine' : 'Ross';
 
   useEffect(() => {
     async function load() {
@@ -112,7 +112,7 @@ export default function TonightPanel({ familyCode, user, onSaved }) {
 
       <div className="tonight-footer">
         <div className="tonight-total">
-          <span className="label">{user === 'ross' ? "Ross's score" : "Dean's score"}</span>
+          <span className="label">{user === 'ross' ? "Ross's score" : "Nadine's score"}</span>
           <span className="value">
             {score}<em> / 15</em>
           </span>
